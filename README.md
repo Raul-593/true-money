@@ -1,7 +1,16 @@
-# Proyecto True-money
-Este proyecto es para poder controlar mis finanzas personales con diferentes fuentes de ingreso.
-## Objetivo 
-Tener un control de donde se va el dinero
-Aprender como hacer para que los datos se puedan subir sin internet y que cuando haya internte se suban automaticamente
-Planificar bien la base de datos
-Ajustar la que ya tenemos para que se pueda usar con la versión 1
+# True-money
+
+True-money es una aplicación web de finanzas personales que estoy creando para reemplazar la hoja de Excel con la que llevo mis cuentas como freelancer en Ecuador. Está pensada principalmente para celular y se adapta a tablet y computadora.
+
+## Alcance de la versión 1
+
+- **Ingresos:** registrar cada pago por separado e indicar de qué proyecto proviene, aunque un mismo proyecto se pague en varias partes.
+- **Gastos:** registrar gastos y clasificarlos por categoría para saber en qué se va el dinero.
+- **Ahorro:** crear fondos para proyectos de compra, registrar aportes y compras, y consultar cuánto se ha ahorrado y cuánto falta.
+- **Sin conexión:** guardar movimientos en el celular sin internet y sincronizarlos automáticamente cuando vuelva la conexión.
+
+### Cómo funcionan las metas de ahorro
+
+La meta se calcula sumando los precios estimados de los artículos. Por ejemplo, el fondo **Nuevo setup** tiene una meta inicial de **$1.050**: escritorio ($700), monitor ($200), teclado ($80) y mouse ($70).
+
+Se pueden registrar compras antes o después de alcanzar la meta. Si el mouse se compra en oferta por $50, ese gasto se descuenta del fondo y el presupuesto total baja a **$1.030**. Los **$20** ahorrados en la compra se quedan en el fondo **Nuevo setup** y pueden usarse para los demás artículos.
