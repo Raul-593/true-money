@@ -4,6 +4,7 @@ aporte.
 
 ## Estado actual 
 - V1 en planificación. `PLAN.md` define cuatro hitos con criterios de aceptación: ingresos locales, gastos, ahorro y sincronización.
+- Los planes detallados se guardan dentro del proyecto en `.opencode/plan/`. El primer hito se detalla en `.opencode/plan/PLAN_FASE_1.md`.
 - Tailwind CSS v4 está integrado con `@tailwindcss/vite` y se carga desde `src/index.css`.
 
 ## Aprendizajes y errores a evitar 
