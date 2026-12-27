@@ -3,13 +3,14 @@ Memoria del proyecto entre sesiones. Máximo ~50 líneas: resume o elimina lo qu
 aporte. 
 
 ## Estado actual 
-- En contrucción v1  
+- V1 en planificación. `PLAN.md` define cuatro hitos con criterios de aceptación: ingresos locales, gastos, ahorro y sincronización.
+- Tailwind CSS v4 está integrado con `@tailwindcss/vite` y se carga desde `src/index.css`.
 
 ## Aprendizajes y errores a evitar 
-- (vacío por ahora) 
+- No confundir meta ajustada con saldo disponible: el descuento de una compra queda en el fondo.
 
 ## Decisiones (y por qué) 
 - BackEnd: Supabase, aún falta crear la tablas y columnas de la base de datos
 
 ## Próximos pasos 
-- (vacío por ahora)
+- Empezar por la prueba de dos pagos independientes del mismo proyecto y su registro sin conexión.
