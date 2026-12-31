@@ -1,121 +1,94 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
+import { guardarIngreso, leerIngresos } from './almacenIngresos'
+import { crearIngreso, fechaActualEcuador, totalEnCentavos, type Ingreso } from './ingresos'
+
+const moneda = new Intl.NumberFormat('es-EC', { style: 'currency', currency: 'USD' })
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [ingresos, setIngresos] = useState<Ingreso[] | null>(null)
+  const [errorLectura, setErrorLectura] = useState(false)
+  const [error, setError] = useState('')
+  const [guardando, setGuardando] = useState(false)
+  const envioEnCurso = useRef(false)
+  const [fecha, setFecha] = useState(fechaActualEcuador)
+
+  useEffect(() => {
+    let activo = true
+    leerIngresos().then(
+      pagos => { if (activo) setIngresos(pagos) },
+      () => { if (activo) setErrorLectura(true) },
+    )
+    return () => { activo = false }
+  }, [])
+
+  async function registrar(evento: FormEvent<HTMLFormElement>) {
+    evento.preventDefault()
+    if (envioEnCurso.current || !ingresos) return
+    const formulario = evento.currentTarget
+    const datos = new FormData(formulario)
+    setError('')
+    let pago: Ingreso
+    try {
+      pago = crearIngreso(String(datos.get('proyecto')), String(datos.get('importe')), fecha)
+      totalEnCentavos([...ingresos, pago])
+    } catch (causa) {
+      setError(causa instanceof Error ? causa.message : 'Revisa los datos del ingreso.')
+      return
+    }
+    envioEnCurso.current = true
+    setGuardando(true)
+    try {
+      await guardarIngreso(pago)
+      setIngresos([...ingresos, pago])
+      formulario.reset()
+      setFecha(fechaActualEcuador())
+    } catch {
+      setError('No se pudo guardar el ingreso. Tus datos siguen en el formulario.')
+    } finally {
+      envioEnCurso.current = false
+      setGuardando(false)
+    }
+  }
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
+    <main>
+      <header>
+        <p className="marca">True Money</p>
+        <h1>Ingresos</h1>
+      </header>
+      <div className="paneles">
+        <section aria-labelledby="titulo-formulario">
+          <h2 id="titulo-formulario">Registrar ingreso</h2>
+          <form onSubmit={registrar}>
+            <fieldset disabled={guardando || !ingresos}>
+              <label>Proyecto<input name="proyecto" required /></label>
+              <label>Importe (USD)<input name="importe" inputMode="decimal" placeholder="0,00" required /></label>
+              <label>Fecha<input name="fecha" type="date" value={fecha} onChange={e => setFecha(e.target.value)} required /></label>
+              {error && <p role="alert">{error}</p>}
+              <button type="submit">{guardando ? 'Guardando…' : 'Guardar ingreso'}</button>
+            </fieldset>
+          </form>
+        </section>
+        <section aria-labelledby="titulo-pagos">
+          <h2 id="titulo-pagos">Pagos registrados</h2>
+          {errorLectura && <p role="alert">No se pudieron leer los ingresos. Recarga para volver a intentarlo.</p>}
+          {!errorLectura && !ingresos && <p>Cargando ingresos…</p>}
+          {ingresos && <>
+            <p className="total" role="status">Total <strong>{moneda.format(totalEnCentavos(ingresos) / 100)}</strong></p>
+            {ingresos.length === 0 ? <p>Aún no hay ingresos registrados.</p> : (
+              <ul>
+                {ingresos.map(pago => (
+                  <li key={pago.id}>
+                    <div><b>{pago.proyecto}</b><time dateTime={pago.fecha}>{pago.fecha}</time></div>
+                    <strong>{moneda.format(pago.importeCentavos / 100)}</strong>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </>}
+        </section>
+      </div>
+    </main>
   )
 }
 

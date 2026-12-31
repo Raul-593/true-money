@@ -50,3 +50,4 @@ dejarlo en la memoria.
 - Pregunta antes: crear archivos nuevos, cambiar el formato de los datos guardados. 
 - Siempre pregunta antes: añadir dependencias, frameworks o un paso de buil
 - Nunca: hagas commits, ni push 
+- Nunca: cambies los test para pasarlos, avisa que no pasaron y porque

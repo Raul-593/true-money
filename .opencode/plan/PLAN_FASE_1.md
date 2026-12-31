@@ -6,7 +6,7 @@
 
 ## Antes de escribir código
 
-1. Abre el repositorio `C:\Users\Personal\Documents\Proyecto\movil\budget\true-money`. Lee `AGENTS.md`, `MEMORY.md` y el hito 1 de `PLAN.md`. Revisa `git status` y el estado real del código. Al redactar este plan, `src/App.tsx` contiene la demo de Vite; Tailwind v4 ya está integrado y `package.json` no define un comando de pruebas.
+1. Lee `AGENTS.md`, `MEMORY.md` y el hito 1 de `PLAN.md`. Revisa `git status` y el estado real del código. Al redactar este plan, `src/App.tsx` contiene la demo de Vite; Tailwind v4 ya está integrado y `package.json` no define un comando de pruebas.
 2. Revisa si ya existe almacenamiento local o una sesión que conservar. Antes de crear archivos, presenta al usuario la lista mínima, con la función de cada uno. Acuerda también el formato persistido antes de implantarlo. Propuesta para esta fase: un registro por pago con identificador estable, proyecto, importe entero en centavos, fecha civil `AAAA-MM-DD` y estado de sincronización `pendiente`. El nombre del proyecto nunca debe ser la clave del pago.
 3. Usa `node:test` y `node:assert/strict`. Comprueba la versión local de Node y elige archivos de prueba que pueda ejecutar directamente con `node --test <ruta>`, importando las mismas reglas que usa la interfaz. No incorpores dependencias, frameworks ni pasos de compilación sin aprobación.
 
