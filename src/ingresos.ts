@@ -17,6 +17,20 @@ export function fechaActualEcuador(): string {
   return formatoFechaEcuador.format(Date.now())
 }
 
+function crearIdIngreso(): string {
+  if (typeof globalThis.crypto?.randomUUID === 'function') return crypto.randomUUID()
+  if (typeof globalThis.crypto?.getRandomValues !== 'function') {
+    throw new Error('Este navegador no permite generar un identificador seguro para el ingreso.')
+  }
+
+  const bytes = crypto.getRandomValues(new Uint8Array(16))
+  // UUID v4: fija los bits de versión y variante sin alterar los demás bits aleatorios.
+  bytes[6] = (bytes[6] & 0x0f) | 0x40
+  bytes[8] = (bytes[8] & 0x3f) | 0x80
+  const hex = Array.from(bytes, byte => byte.toString(16).padStart(2, '0')).join('')
+  return [hex.slice(0, 8), hex.slice(8, 12), hex.slice(12, 16), hex.slice(16, 20), hex.slice(20)].join('-')
+}
+
 export function crearIngreso(proyecto: string, importe: string, fecha = fechaActualEcuador()): Ingreso {
   const nombreProyecto = proyecto.trim()
   if (!nombreProyecto) throw new Error('Indica el proyecto del pago.')
@@ -31,7 +45,7 @@ export function crearIngreso(proyecto: string, importe: string, fecha = fechaAct
   }
 
   return {
-    id: crypto.randomUUID(),
+    id: crearIdIngreso(),
     proyecto: nombreProyecto,
     importeCentavos,
     fecha,

@@ -5,6 +5,17 @@ import { crearIngreso, totalEnCentavos } from '../src/ingresos.ts'
 const proyecto = 'Proyecto A'
 const fecha = '2026-01-02'
 
+test('crea identificadores UUID distintos sin crypto.randomUUID', (t) => {
+  const getRandomValues = crypto.getRandomValues.bind(crypto)
+  t.mock.getter(globalThis, 'crypto', () => ({ getRandomValues }) as Crypto)
+  const primero = crearIngreso(proyecto, '1', fecha)
+  const segundo = crearIngreso(proyecto, '1', fecha)
+  const uuidV4 = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/
+  assert.match(primero.id, uuidV4)
+  assert.match(segundo.id, uuidV4)
+  assert.notEqual(primero.id, segundo.id)
+})
+
 test('dos pagos del mismo proyecto y fecha son independientes y suman $140', () => {
   const primero = crearIngreso(proyecto, '100', fecha)
   const segundo = crearIngreso(proyecto, '40', fecha)
