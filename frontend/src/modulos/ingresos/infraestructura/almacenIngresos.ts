@@ -1,4 +1,4 @@
-import type { Ingreso } from './ingresos'
+import type { Ingreso } from '../dominio/ingresos'
 
 const almacen = 'ingresos'
 

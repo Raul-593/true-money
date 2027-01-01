@@ -1,5 +1,7 @@
 # True Money · Fase 1: ingresos y persistencia local
 
+> Plan histórico de implementación: las rutas `src/`, `public/`, `tests/` y `vite.config.ts` que aparecen abajo se refieren a la estructura previa. Para la ubicación actual, consulta `AGENTS.md` y `frontend/src/modulos/ingresos/README.md`.
+
 **Resultado esperado:** después de una primera visita con conexión, una persona puede abrir la app en el celular sin red, registrar dos pagos del mismo proyecto y volver a consultarlos tras cerrar y abrir la app. Debe ver dos movimientos ($100 y $40) y un total de $140.
 
 **Alcance:** ingresos locales y apertura sin conexión. Los gastos, fondos, cuentas de usuario y envío a Supabase corresponden a fases posteriores.

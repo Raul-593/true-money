@@ -2,6 +2,13 @@
 
 True-money es una aplicación web de finanzas personales que estoy creando para reemplazar la hoja de Excel con la que llevo mis cuentas como freelancer en Ecuador. Está pensada principalmente para celular y se adapta a tablet y computadora.
 
+## Para orientarse
+
+- `frontend/`: interfaz React, reglas de ingresos, IndexedDB y recursos para abrir la app sin conexión. Empieza por `frontend/src/modulos/ingresos/README.md` para cambios de ingresos.
+- `backend/README.md`: alcance del backend Supabase/PostgreSQL previsto; aún no hay backend implementado.
+- `AGENTS.md`: mapa para localizar cambios y reglas de trabajo; `PLAN.md`: hitos; `MEMORY.md`: estado actual y pendientes.
+- Desde la raíz: `pnpm dev` para desarrollo, `node --test frontend/tests/ingresos.test.ts` para reglas de ingresos, `pnpm lint`, `pnpm build` y `pnpm preview` para la versión compilada.
+
 ## Alcance de la versión 1
 
 - **Ingresos:** registrar cada pago por separado e indicar de qué proyecto proviene, aunque un mismo proyecto se pague en varias partes.

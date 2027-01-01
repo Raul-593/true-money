@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { crearIngreso, totalEnCentavos } from '../src/ingresos.ts'
+import { crearIngreso, totalEnCentavos } from '../src/modulos/ingresos/dominio/ingresos.ts'
 
 const proyecto = 'Proyecto A'
 const fecha = '2026-01-02'

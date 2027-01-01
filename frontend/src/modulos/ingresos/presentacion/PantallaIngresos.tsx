@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
-import { guardarIngreso, leerIngresos } from './almacenIngresos'
-import { crearIngreso, fechaActualEcuador, totalEnCentavos, type Ingreso } from './ingresos'
+import { consultarIngresos, prepararIngreso, registrarIngreso } from '../aplicacion/registrarIngreso'
+import { fechaActualEcuador, totalEnCentavos, type Ingreso } from '../dominio/ingresos'
 
 const moneda = new Intl.NumberFormat('es-EC', { style: 'currency', currency: 'USD' })
 
-function App() {
+function PantallaIngresos() {
   const [ingresos, setIngresos] = useState<Ingreso[] | null>(null)
   const [errorLectura, setErrorLectura] = useState(false)
   const [error, setError] = useState('')
@@ -14,7 +14,7 @@ function App() {
 
   useEffect(() => {
     let activo = true
-    leerIngresos().then(
+    consultarIngresos().then(
       pagos => { if (activo) setIngresos(pagos) },
       () => { if (activo) setErrorLectura(true) },
     )
@@ -29,8 +29,7 @@ function App() {
     setError('')
     let pago: Ingreso
     try {
-      pago = crearIngreso(String(datos.get('proyecto')), String(datos.get('importe')), fecha)
-      totalEnCentavos([...ingresos, pago])
+      pago = prepararIngreso(String(datos.get('proyecto')), String(datos.get('importe')), fecha, ingresos)
     } catch (causa) {
       setError(causa instanceof Error ? causa.message : 'Revisa los datos del ingreso.')
       return
@@ -38,7 +37,7 @@ function App() {
     envioEnCurso.current = true
     setGuardando(true)
     try {
-      await guardarIngreso(pago)
+      await registrarIngreso(pago)
       setIngresos([...ingresos, pago])
       formulario.reset()
       setFecha(fechaActualEcuador())
@@ -92,4 +91,4 @@ function App() {
   )
 }
 
-export default App
+export default PantallaIngresos
